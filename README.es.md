@@ -47,7 +47,7 @@ Los mensajes de la consola se pueden poner en inglés con `local LANG = "en"` al
 
 ## Datos
 
-Todo lo que hay en `data/` y `img/sprites.png` lo genera `tools/build.py` (mira [tools/README.md](tools/README.md)):
+Todo lo que hay en `data/`, `img/sprites.png` e `img/sprites/` (una hoja por juego) lo genera `tools/build.py` (mira [tools/README.md](tools/README.md)):
 
 - Pokémon, Pokédex, encuentros y evoluciones: [PokéAPI](https://github.com/PokeAPI/pokeapi). Sprites: [PokéAPI/sprites](https://github.com/PokeAPI/sprites).
 - Mapas y encuentros salvajes de Rojo Fuego/Verde Hoja: el desensamblado [pret/pokefirered](https://github.com/pret/pokefirered).

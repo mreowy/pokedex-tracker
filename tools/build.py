@@ -343,3 +343,7 @@ for e in wild['encounters']:
     fr_enc[by_id[e['map']]][ver] = sorted(agg.values(), key=lambda a: (ORDER.index(a[1]), -a[4], a[0]))
 dump({'maps': maps, 'enc': fr_enc}, 'fr_maps.json')
 print('OK:', len(games), 'juegos,', len(maps), 'mapas,', sum(os.path.getsize(OUT + 'how/' + f) for f in os.listdir(OUT + 'how')) // 1024, 'KB en how/')
+
+# ---------------------------------------------------------------- sprites de cada juego / per-game sprites
+import sprites
+sprites.main()

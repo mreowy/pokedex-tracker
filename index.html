@@ -224,7 +224,8 @@ textarea{width:100%;min-height:96px;border-radius:8px;border:3px solid #1d1d1f;b
 .slot:active{transform:scale(.96)}
 .num{font:500 12px var(--px);color:var(--dim);align-self:flex-start;padding-left:5px}
 .nm{font:500 13px var(--px);text-align:center;line-height:1.15;overflow-wrap:anywhere;color:var(--dim)}
-.sp{width:var(--s);height:var(--s);background:url(img/sprites.png) no-repeat;background-size:calc(32*var(--s)) auto;background-position:calc(var(--x)*-1*var(--s)) calc(var(--y)*-1*var(--s))}
+.sp{width:var(--s);height:var(--s);background:var(--sheet,url(img/sprites.png)) no-repeat;background-size:calc(32*var(--s)) auto;background-position:calc(var(--x)*-1*var(--s)) calc(var(--y)*-1*var(--s))}
+.sp.dsp{--sheet:url(img/sprites.png)}
 .slot .sp{filter:brightness(0) opacity(.2)}
 :root[data-theme=dark] .slot:not(.v):not(.c) .sp{filter:brightness(0) invert(1) sepia(1) hue-rotate(80deg) opacity(.16)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .slot:not(.v):not(.c) .sp{filter:brightness(0) invert(1) sepia(1) hue-rotate(80deg) opacity(.16)}}
@@ -283,6 +284,7 @@ textarea{width:100%;min-height:96px;border-radius:8px;border:3px solid #1d1d1f;b
 .fscr .lcd{padding:16px;overflow:auto;flex:1;display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 20px;align-content:start}
 .fpic{grid-row:span 2;display:grid;justify-items:center;align-content:start;gap:6px}
 .fpic .sp{--s:192px;image-rendering:pixelated;border:2px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:10px;background-color:color-mix(in srgb,#fff 35%,transparent)}
+.smooth .fpic .sp:not(.dsp){image-rendering:auto}
 .fpic .sp.off{filter:brightness(0) opacity(.25)}
 .fno{font:700 15px var(--px);color:var(--dim)}
 .fmeta{font-family:var(--px)}
@@ -420,7 +422,16 @@ function tabsOf(g){const tb=g.d.map(i=>({n:D.dexes[i].n[lang],ids:D.dexes[i].e,n
   if(g.nat){const ids=[];for(let i=1;i<=g.nat;i++)ids.push(i);tb.push({n:t('national'),ids,num:ids})}return tb}
 function mainIds(g){const s=new Set();for(const i of g.d)for(const x of D.dexes[i].e)s.add(x);return s}
 function count(k,ids){const s=gs(k);let c=0,v=0,tr=0;for(const i of ids){const x=s.m.get(i);if(x===2)c++;if(x)v++;if(s.t.has(i))tr++}return{c,v,t:tr,n:ids.size??ids.length}}
-function spr(id,cls=''){return `<span class="sp ${cls}" style="--x:${(id-1)%32};--y:${Math.floor((id-1)/32)}"></span>`}
+// sprites del juego abierto; si falta alguno, la hoja general / sprites of the open game, falling back to the general sheet
+let sheet=null;
+function useSheet(g){const st=D.sets&&D.sets[g.s];if(sheet&&sheet.k===g.s)return;
+  sheet=st?{k:g.s,n:st.n||0,ix:st.ids&&new Map(st.ids.map((id,i)=>[id,i]))}:null;
+  $('#toast').classList.remove('on');
+  const r=document.documentElement;r.classList.toggle('smooth',!!(st&&st.smooth));
+  if(st)r.style.setProperty('--sheet',`url(img/sprites/${g.s}.webp)`);else r.style.removeProperty('--sheet')}
+function sprPos(id){let i=sheet?(sheet.ix?sheet.ix.get(id):id<=sheet.n?id-1:undefined):undefined;
+  const def=i===undefined;if(def)i=id-1;return{x:i%32,y:Math.floor(i/32),def}}
+function spr(id,cls=''){const p=sprPos(id);return `<span class="sp ${cls}${p.def?' dsp':''}" style="--x:${p.x};--y:${p.y}"></span>`}
 
 // ---------- pintar / render ----------
 function renderGames(){
@@ -431,6 +442,7 @@ function renderGames(){
   $('#games').innerHTML=h;
 }
 function renderHead(g){
+  useSheet(g);
   const tb=tabsOf(g);if(tab>=tb.length)tab=0;
   document.documentElement.style.setProperty('--g',g.c);
   $('#gName').textContent=gname(g);
@@ -491,7 +503,7 @@ $('#langSw').addEventListener('click',e=>{const b=e.target.closest('[data-l]');i
 
 // ---------- marcar / marking ----------
 let last=null,tt=0;
-function toast(msg,id,noUndo){$('#tMsg').textContent=msg;const sp=$('#tSp');sp.hidden=!id;if(id){sp.style.setProperty('--x',(id-1)%32);sp.style.setProperty('--y',Math.floor((id-1)/32))}$('#tUndo').hidden=!!noUndo;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),4500)}
+function toast(msg,id,noUndo){$('#tMsg').textContent=msg;const sp=$('#tSp');sp.hidden=!id;if(id){const p=sprPos(id);sp.classList.toggle('dsp',p.def);sp.style.setProperty('--x',p.x);sp.style.setProperty('--y',p.y)}$('#tUndo').hidden=!!noUndo;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),4500)}
 function act(k,id,m){
   const s=gs(k),x=s.m.get(id)||0,tr=s.t.has(id),n=nm(id);
   last={k,id,x,t:tr};let msg;

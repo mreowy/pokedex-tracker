@@ -1,7 +1,7 @@
 # tools
 
-`build.py` regenerates everything in `data/` and `img/sprites.png` from the original sources.
-`build.py` regenera todo lo que hay en `data/` e `img/sprites.png` a partir de las fuentes originales.
+`build.py` regenerates everything in `data/`, `img/sprites.png` and `img/sprites/` from the original sources.
+`build.py` regenera todo lo que hay en `data/`, `img/sprites.png` e `img/sprites/` a partir de las fuentes originales.
 
 ```bash
 pip install pillow
@@ -13,7 +13,9 @@ cd .. && python tools/build.py
 ```
 
 You can also point to existing clones with the `POKEAPI`, `SPRITES` and `FIRERED` environment variables. `vendor/` is in `.gitignore`.
+To rebuild only the per-game sprites: `python tools/sprites.py`.
 También puedes usar clones que ya tengas con las variables de entorno `POKEAPI`, `SPRITES` y `FIRERED`. `vendor/` está en `.gitignore`.
+Para regenerar solo los sprites de cada juego: `python tools/sprites.py`.
 
 | File / Archivo | Contents / Contenido |
 |---|---|
