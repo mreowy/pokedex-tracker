@@ -13,7 +13,7 @@
    PICTURE: el propio aparato, con la LCD llenándose de sprites a medida que capturas.
    COLOUR/TYPE: rojo carcasa, LCD verde pálido, teclas azules y amarillo Pokémon; Pixelify Sans para la pantalla, Nunito para lo demás.
    LAYOUT: cabecera con lente y pilotos, ranura de cartuchos (juegos), panel izquierdo fijo + bisagra + pantalla de lista. */
-:root{color-scheme:light dark;--shell:light-dark(#d4122e,#7c0d20);--shell2:light-dark(#a60b22,#560815);--edge:light-dark(#7d0718,#3a050e);--lcd:light-dark(#e3eed6,#0f1d15);--ink:light-dark(#173322,#a8f0c0);--dim:light-dark(#4f6b57,#5f9a74);--bezel:light-dark(#efe9e4,#2a2426);--key:#2479d0;--gold:#ffcb05;--g:#ffcb05;--s:96px;--px:"Pixelify Sans",ui-monospace,monospace}
+:root{color-scheme:light dark;--shell:light-dark(#d4122e,#7c0d20);--shell2:light-dark(#a60b22,#560815);--edge:light-dark(#7d0718,#3a050e);--lcd:light-dark(#e3eed6,#0f1d15);--ink:light-dark(#173322,#a8f0c0);--dim:light-dark(#4f6b57,#5f9a74);--bezel:light-dark(#efe9e4,#2a2426);--key:#2479d0;--keyd:#0f4c8c;--keyl:#8fd0ff;--frame:#1d1d1f;--gold:#ffcb05;--g:#ffcb05;--s:96px;--px:"Pixelify Sans",ui-monospace,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--shell) radial-gradient(120% 80% at 50% 0,#ffffff1f,#0000 60%);color:#fff;font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
@@ -55,12 +55,37 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media(max-width:600px){.leds i{width:12px;height:12px}.side{margin-left:0;justify-content:flex-start;width:100%}.langsw{order:-1}.livehelp{text-align:left}}
 </style>
 <header class="wrap top">
-  <svg class="lens" viewBox="0 0 100 100" aria-hidden="true">
+  <svg class="lens" data-g="1" viewBox="0 0 100 100" aria-hidden="true">
     <defs><radialGradient id="lg" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#bfeaff"/><stop offset=".35" stop-color="#3fb0f0"/><stop offset="1" stop-color="#0b4f97"/></radialGradient></defs>
     <circle cx="50" cy="50" r="47" fill="#f4f1ee" stroke="#1d1d1f" stroke-width="4"/>
     <circle cx="50" cy="50" r="35" fill="url(#lg)" stroke="#1d1d1f" stroke-width="3"/>
     <ellipse cx="40" cy="36" rx="12" ry="7" fill="#fff" opacity=".75" transform="rotate(-30 40 36)"/>
   </svg>
+  <!-- Pokédex de cada generación / one Pokédex per generation -->
+  <svg class="lens" data-g="2" viewBox="0 0 100 100" aria-hidden="true" stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round">
+    <path d="M22 4h56a6 6 0 0 1 6 6v64a22 22 0 0 1-22 22H22a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#d4122e"/><path d="M24 22h52v38H24z" fill="#2a2426"/><path d="M30 27h40v28H30z" fill="#e3eed6" stroke="none"/>
+    <circle cx="28" cy="13" r="5" fill="url(#lg)"/><path d="M42 13h32" stroke="#ffcb05"/><path d="M33 68v16M25 76h16" stroke-width="7"/><circle cx="71" cy="72" r="5" fill="#ffcb05"/><circle cx="59" cy="79" r="5" fill="#ffcb05"/><path d="M44 61.500h12" stroke="#ffcb05" stroke-width="2"/></svg>
+  <svg class="lens" data-g="3" viewBox="0 0 100 100" aria-hidden="true" stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round">
+    <path d="M16 22q34-8 68 0 13 4 13 28 0 24-10 27-37 7-74 0Q3 74 3 50q0-24 13-28z" fill="#d4122e"/><rect x="27" y="29" width="46" height="36" rx="5" fill="#2a2426"/><rect x="32" y="34" width="36" height="26" fill="#9be0f2" stroke="none"/><path d="M32 54q9-9 18 0t18 0v6H32z" fill="#2f9e6b" stroke="none"/>
+    <path d="M15 40v16M7 48h16" stroke-width="6"/><circle cx="88" cy="43" r="4.500" fill="#ffcb05"/><circle cx="81" cy="54" r="4.500" fill="#ffcb05"/><circle cx="50" cy="72" r="3" fill="url(#lg)" stroke-width="2"/></svg>
+  <svg class="lens" data-g="4" viewBox="0 0 100 100" aria-hidden="true" stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round">
+    <rect x="9" y="4" width="82" height="44" rx="6" fill="#d4122e"/><rect x="9" y="52" width="82" height="44" rx="6" fill="#d4122e"/><rect x="16" y="45" width="68" height="10" rx="4" fill="#c9cfdb"/>
+    <rect x="26" y="11" width="48" height="29" rx="2" fill="#dff0ff"/><rect x="26" y="60" width="48" height="29" rx="2" fill="#dff0ff"/><circle cx="50" cy="74.500" r="10" fill="#fff"/><path d="M40 74.500a10 10 0 0 1 20 0z" fill="#e2303e"/><circle cx="50" cy="74.500" r="3" fill="#fff" stroke-width="2"/><path d="M32 33l10-12 8 8 5-5 13 9z" fill="#5b86d6" stroke="none"/><path d="M17.500 68v12M11.500 74h12" stroke-width="4" /><circle cx="82.500" cy="69" r="3" fill="#fff" stroke-width="2"/><circle cx="82.500" cy="79" r="3" fill="#fff" stroke-width="2"/></svg>
+  <svg class="lens" data-g="5" viewBox="0 0 100 100" aria-hidden="true" stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round">
+    <path d="M24 52h52v36a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8z" fill="#f4f4f2"/><path d="M26 4h48a8 8 0 0 1 8 8v50H18V12a8 8 0 0 1 8-8z" fill="#c4202f"/><rect x="26" y="12" width="48" height="38" rx="3" fill="#202026"/><rect x="31" y="17" width="38" height="28" fill="#f4f4f2" stroke="none"/><path d="M31 17h19v28H31z" fill="#34343b" stroke="none"/>
+    <circle cx="50" cy="62" r="9" fill="#fff"/><circle cx="50" cy="62" r="3.500" fill="#fff" stroke-width="2"/><path d="M36 80h8M56 80h8M46 88h8" stroke-linecap="round"/></svg>
+  <svg class="lens" data-g="6" viewBox="0 0 100 100" aria-hidden="true" stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round">
+    <rect x="20" y="14" width="60" height="72" fill="#9fe4ff" fill-opacity=".8"/><path d="M30 78l34-64h10L40 78z" fill="#fff" opacity=".5" stroke="none"/><circle cx="50" cy="50" r="15" fill="none" stroke="#1577b8"/><path d="M35 50h9M56 50h9" stroke="#1577b8"/><circle cx="50" cy="50" r="6" fill="none" stroke="#1577b8"/>
+    <path d="M14 5h72a6 6 0 0 1 6 6v10H8V11a6 6 0 0 1 6-6z" fill="#c22640"/><path d="M8 79h84v10a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#c22640"/><circle cx="50" cy="87" r="4.500" fill="#fff" stroke-width="2"/><circle cx="20" cy="13" r="3.500" fill="url(#lg)" stroke-width="2"/></svg>
+  <svg class="lens" data-g="7" viewBox="0 0 100 100" aria-hidden="true" stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round">
+    <path d="M50 2l7 13-7 9-7-9z" fill="#ffb13b"/><path d="M18 46L2 40l5 11-5 9 8 2 8-4zM82 46l16-6-5 11 5 9-8 2-8-4z" fill="#8fe3f5"/><path d="M30 18h40q16 0 16 18v40q0 20-20 20H34q-20 0-20-20V36q0-18 16-18z" fill="#f2551d"/><rect x="24" y="52" width="52" height="34" rx="6" fill="#153640"/><path d="M30 78l10-13 8 8 7-9 15 14z" fill="#36c2b5" stroke="none"/>
+    <circle cx="35" cy="38" r="10" fill="#fff"/><circle cx="65" cy="38" r="10" fill="#fff"/><circle cx="36" cy="39" r="5" fill="#27b4e8" stroke-width="2"/><circle cx="64" cy="39" r="5" fill="#27b4e8" stroke-width="2"/></svg>
+  <svg class="lens" data-g="8" viewBox="0 0 100 100" aria-hidden="true" stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round">
+    <path d="M24 40L4 30l7 14-8 10 10 2 11-6zM76 40l20-10-7 14 8 10-10 2-11-6z" fill="#8fe3f5"/><rect x="22" y="4" width="56" height="92" rx="12" fill="#f4f1ee"/><rect x="28" y="12" width="44" height="76" rx="6" fill="#3d1238"/><path d="M50 18l5 9-5 6-5-6z" fill="#ffb13b" stroke="none"/><path d="M34 50q16-20 32 0 4 20-16 24-20-4-16-24z" fill="#f2702d" stroke="none"/>
+    <circle cx="42" cy="52" r="6" fill="#fff" stroke-width="2"/><circle cx="58" cy="52" r="6" fill="#fff" stroke-width="2"/><circle cx="43" cy="53" r="2.500" fill="#27b4e8" stroke="none"/><circle cx="57" cy="53" r="2.500" fill="#27b4e8" stroke="none"/><path d="M44 64q6 5 12 0" fill="none" stroke-width="2"/></svg>
+  <svg class="lens" data-g="9" viewBox="0 0 100 100" aria-hidden="true" stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round">
+    <path d="M22 38L6 22l1 16-5 8 10 4 10-4zM78 38l16-16-1 16 5 8-10 4-10-4z" fill="#8fe3f5"/><rect x="20" y="6" width="60" height="90" rx="14" fill="#f7f4fb"/><path d="M20 47V20A14 14 0 0 1 34 6h32a14 14 0 0 1 14 14v27z" fill="#d8412a"/><path d="M20 49h60" stroke-width="7"/><circle cx="50" cy="49" r="13" fill="#fff" stroke-width="5"/><circle cx="50" cy="49" r="6" fill="#8a5be0" stroke-width="2"/>
+    <circle cx="36" cy="24" r="6" fill="#fff" stroke-width="2"/><circle cx="64" cy="24" r="6" fill="#fff" stroke-width="2"/><circle cx="37" cy="25" r="2.500" fill="#27b4e8" stroke="none"/><circle cx="63" cy="25" r="2.500" fill="#27b4e8" stroke="none"/></svg>
   <div class="leds" aria-hidden="true"><i></i><i></i><i></i></div>
   <h1>Pokédex</h1>
   <div class="side">
@@ -142,9 +167,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .search::placeholder{color:#a8f0c099}
 .lab{font:500 13px var(--px);color:#ffffffc0;margin:0 0 6px}
 .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.keys button{min-height:44px;border:0;border-radius:7px;background:var(--key);color:#fff;font-weight:800;font-size:14px;box-shadow:0 4px 0 #0f4c8c;padding:4px 6px}
-.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #0f4c8c}
-.keys button[aria-pressed=true]{background:#8fd0ff;color:#0b2f55;box-shadow:0 4px 0 #0f4c8c,inset 0 0 0 2px #fff}
+.keys button{min-height:44px;border:0;border-radius:7px;background:var(--key);color:#fff;font-weight:800;font-size:14px;box-shadow:0 4px 0 var(--keyd);padding:4px 6px}
+.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--keyd)}
+.keys button[aria-pressed=true]{background:var(--keyl);color:#1d1d1f;box-shadow:0 4px 0 var(--keyd),inset 0 0 0 2px #fff}
 .mode{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mode button[data-m=i]{--c:#3bd36b}
 .mode button{background:#262427;box-shadow:0 4px 0 #000;display:flex;align-items:center;justify-content:center;gap:6px}
@@ -155,7 +180,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .mode button:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
 </style>
 <style>
-.zone{margin-top:18px;background:#1d1d1f;border-radius:14px;padding:10px;box-shadow:0 5px 0 var(--edge)}
+.zone{margin-top:18px;background:var(--frame);border-radius:14px;padding:10px;box-shadow:0 5px 0 var(--edge)}
 .zone[hidden]{display:none}
 .zone .lcd{padding:12px 12px 10px}
 .zone h3{font-size:13px;font-weight:500;color:var(--dim);margin:0}
@@ -194,7 +219,7 @@ summary{font-weight:800;cursor:pointer;min-height:28px}
 .credits{opacity:.8;margin-top:14px}
 textarea{width:100%;min-height:96px;border-radius:8px;border:3px solid #1d1d1f;background:#10261a;color:#a8f0c0;padding:8px;font-size:13px;font-family:ui-monospace,monospace}
 .bk{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
-.btn{min-height:44px;padding:6px 14px;border-radius:8px;border:0;background:var(--key);color:#fff;font-weight:800;box-shadow:0 4px 0 #0f4c8c}
+.btn{min-height:44px;padding:6px 14px;border-radius:8px;border:0;background:var(--key);color:#fff;font-weight:800;box-shadow:0 4px 0 var(--keyd)}
 .btn.alt{background:var(--gold);color:#1d1d1f;box-shadow:0 4px 0 #b38b00}
 </style>
 <section class="bezel" id="sumPanel">
@@ -217,7 +242,7 @@ textarea{width:100%;min-height:96px;border-radius:8px;border:3px solid #1d1d1f;b
 <div class="hinge" aria-hidden="true"></div>
 
 <style>
-.rscreen{background:#1d1d1f;border-radius:16px;padding:12px;box-shadow:0 5px 0 var(--edge)}
+.rscreen{background:var(--frame);border-radius:16px;padding:12px;box-shadow:0 5px 0 var(--edge)}
 .rscreen .lcd{min-height:70vh;padding:14px}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px}
 .slot{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px 8px;border-radius:8px;border:2px dashed color-mix(in srgb,var(--ink) 22%,transparent);background:none;color:var(--ink);content-visibility:auto;contain-intrinsic-size:auto 128px;transition:transform .15s}
@@ -280,7 +305,7 @@ textarea{width:100%;min-height:96px;border-radius:8px;border:3px solid #1d1d1f;b
 .fnav button{min-width:44px;min-height:44px;border:0;border-radius:8px;background:#262427;color:#fff;font:700 18px var(--px);box-shadow:0 4px 0 #000}
 .fnav button:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
 .fnav .x{background:var(--gold);color:#1d1d1f;box-shadow:0 4px 0 #b38b00;padding:0 12px;font-size:15px}
-.fscr{background:#1d1d1f;border-radius:14px;padding:10px;overflow:hidden;display:flex;min-height:0}
+.fscr{background:var(--frame);border-radius:14px;padding:10px;overflow:hidden;display:flex;min-height:0}
 .fscr .lcd{padding:16px;overflow:auto;flex:1;display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 20px;align-content:start}
 .fpic{grid-row:span 2;display:grid;justify-items:center;align-content:start;gap:6px}
 .fpic .sp{--s:192px;image-rendering:pixelated;border:2px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:10px;background-color:color-mix(in srgb,#fff 35%,transparent)}
@@ -314,6 +339,72 @@ textarea{width:100%;min-height:96px;border-radius:8px;border:3px solid #1d1d1f;b
 .cmon.off .sp{filter:brightness(0) opacity(.25)}
 .fsrc{grid-column:1/-1;font-size:12px;color:var(--dim);margin:6px 0 0;font-family:Nunito,sans-serif}
 @media(max-width:600px){.fscr .lcd{grid-template-columns:minmax(0,1fr)}.fpic{grid-row:auto}.fpic .sp{--s:144px}.fx{padding:8px}.cmon{width:96px}}
+</style>
+<style>
+/* Una Pokédex por generación (data-gen en <html>); la 1 es el diseño base.
+   One Pokédex per generation (data-gen on <html>); gen 1 is the base design. */
+body{transition:background-color .35s}
+:root:is([data-gen="2"],[data-gen="3"],[data-gen="4"],[data-gen="5"],[data-gen="6"],[data-gen="7"],[data-gen="8"],[data-gen="9"]){
+  --shell:light-dark(var(--sh),color-mix(in srgb,var(--sh) 55%,#000));--shell2:light-dark(color-mix(in srgb,var(--sh) 78%,#000),color-mix(in srgb,var(--sh) 38%,#000));
+  --edge:light-dark(color-mix(in srgb,var(--sh) 55%,#000),color-mix(in srgb,var(--sh) 25%,#000));--dim:color-mix(in srgb,var(--ink) 74%,var(--lcd));
+  --keyd:color-mix(in srgb,var(--key) 55%,#000);--keyl:color-mix(in srgb,var(--key) 35%,#fff)}
+/* 2 Johto: Game Boy Color, oro y plata */
+[data-gen="2"]{--sh:#946410;--lcd:light-dark(#f1ebd0,#1c1a10);--ink:light-dark(#33290c,#f0dfa0);--bezel:light-dark(#c9ced8,#33363d);--key:#b3283a;--dot:#b3283a;--rb:12px 12px 60px 12px;--rf:14px 14px 56px 14px}
+/* 3 Hoenn: Game Boy Advance, esmeralda */
+[data-gen="3"]{--sh:#0c7a63;--lcd:light-dark(#dcf1ec,#0c1f20);--ink:light-dark(#0c3340,#9be8e0);--bezel:light-dark(#d5dcec,#272c3c);--key:#c9372c;--dot:#2f6fd0;--rb:46px 46px 30px 30px;--rf:34px}
+/* 4 Sinnoh: Nintendo DS Lite */
+[data-gen="4"]{--sh:#2c4a8a;--lcd:light-dark(#eef3fb,#121a2b);--ink:light-dark(#17264a,#bcd0f7);--bezel:light-dark(#fbfbfd,#20242e);--key:#b83268;--dot:#37c46b;--rb:8px;--rf:8px}
+/* 5 Teselia: negro y blanco, deslizante */
+[data-gen="5"]{--sh:#34343b;--lcd:light-dark(#f4f4f2,#141416);--ink:light-dark(#1c1c20,#ececec);--bezel:light-dark(#ffffff,#26262b);--key:#c4202f;--dot:#c4202f;--rb:0 0 18px 18px;--rf:0 0 18px 18px}
+/* 6 Kalos: pantalla holográfica */
+[data-gen="6"]{--sh:#1c55b4;--lcd:light-dark(#d9f4ff,#08243c);--ink:light-dark(#053457,#a6e7ff);--bezel:light-dark(#b9e6fa,#103a5c);--key:#c22640;--dot:#fff;--frame:#c22640;--rb:22px 4px 22px 4px;--rf:22px 4px 22px 4px}
+/* 7 Alola: RotomDex */
+[data-gen="7"]{--sh:#c9400f;--lcd:light-dark(#e2f6f4,#0b2329);--ink:light-dark(#0b3a46,#a1eef0);--bezel:light-dark(#fff3e2,#33241c);--key:#0f7f99;--dot:#27b4e8;--rb:40px;--rf:34px}
+/* 8 Galar: SmartRotom */
+[data-gen="8"]{--sh:#9a1c5e;--lcd:light-dark(#f7eff6,#1d1220);--ink:light-dark(#3d1238,#f3c3e6);--bezel:light-dark(#2b2430,#17131a);--key:#1279a8;--dot:#17131a;--rb:30px;--rf:30px}
+/* 9 Paldea: SmartRotom con funda */
+[data-gen="9"]{--sh:#6336ad;--lcd:light-dark(#fff8ec,#1b1526);--ink:light-dark(#301c57,#dccbff);--bezel:light-dark(#e9ddfb,#2c2140);--key:#c73a1c;--dot:#c73a1c;--rb:26px 26px 10px 10px;--rf:26px 26px 10px 10px}
+
+:root[data-gen]:not([data-gen="1"]) .bezel{clip-path:none;border-radius:var(--rb)}
+:root[data-gen]:not([data-gen="1"]) :is(.rscreen,.zone,.fscr){border-radius:var(--rf)}
+:where([data-gen]:not([data-gen="1"])) .bezel .dots i{background:var(--dot)}
+:is([data-gen="4"],[data-gen="5"],[data-gen="6"],[data-gen="7"],[data-gen="8"],[data-gen="9"]) .lcd::after{display:none}
+:is([data-gen="3"],[data-gen="7"],[data-gen="8"],[data-gen="9"]) :is(.bezel,.rscreen,.fscr)>.lcd{border-radius:20px}
+
+[data-gen="2"] .bezel .grille{right:34px;bottom:12px;rotate:-24deg}
+[data-gen="2"] .bezel{padding-bottom:38px}
+[data-gen="3"] .bezel{padding:18px 22px 26px}
+[data-gen="3"] .bezel .grille{display:none}
+[data-gen="3"] .bezel::after{content:"";position:absolute;left:50%;bottom:10px;width:64px;height:6px;margin-left:-32px;border-radius:3px;background:var(--dot)}
+[data-gen="4"] .hinge{background:linear-gradient(90deg,#8e96a8,#f3f5fa 45%,#aab1c0)}
+[data-gen="4"] .hinge::before,[data-gen="4"] .hinge::after{left:0;right:0;border-radius:3px;background:linear-gradient(90deg,#5c6478,#c9cfdb 45%,#6d7488)}
+[data-gen="4"] .bezel .dots{justify-content:flex-end}
+:is([data-gen="5"],[data-gen="6"]) .bezel .grille{display:none}
+[data-gen="5"] :is(.bezel,.rscreen){border-top:8px solid var(--key)}
+[data-gen="5"] .bezel .dots i{width:20px;height:20px;margin:-22px 0 -2px;border:4px solid #1d1d1f;background:#fff;z-index:1}
+[data-gen="5"] .bezel .dots i+i{display:none}
+[data-gen="5"] .hinge{background:linear-gradient(90deg,#0c0c0e,#55555e 50%,#0c0c0e)}
+[data-gen="5"] .hinge::before,[data-gen="5"] .hinge::after{background:var(--key)}
+[data-gen="6"] .bezel{border:4px solid var(--frame)}
+[data-gen="6"] .lcd{background:linear-gradient(135deg,#ffffff30 0 18%,#0000 18% 24%,#ffffff24 24% 30%,#0000 30%) var(--lcd)}
+[data-gen="6"] .hinge{background:linear-gradient(90deg,#ffffff10,#a6e7ff80 50%,#ffffff10)}
+[data-gen="7"] .bezel{padding:14px 20px 26px}
+[data-gen="7"] .bezel .dots{gap:56px}
+[data-gen="7"] .bezel .dots i{width:30px;height:30px;border:4px solid #fff;outline:3px solid #1d1d1f;background:radial-gradient(circle at 50% 50%,#0b3a46 0 28%,var(--dot) 30%)}
+[data-gen="8"] .bezel .dots i{width:70px;height:8px;border-radius:4px;background:#000;box-shadow:inset 0 0 0 1px #ffffff30}
+[data-gen="8"] .bezel .dots i+i{width:8px;background:#36c2f0}
+[data-gen="8"] .bezel .grille{right:50%;translate:50% 0;bottom:11px}
+[data-gen="8"] .bezel .grille i{width:90px;height:4px;background:#ffffff80}
+[data-gen="8"] .bezel .grille i+i{display:none}
+[data-gen="9"] .bezel{border-top:30px solid var(--key);padding-top:8px}
+[data-gen="9"] .bezel .dots i{width:34px;height:34px;margin:-30px 0 0;border:6px solid #1d1d1f;background:#fff}
+[data-gen="9"] .bezel .dots i+i{display:none}
+[data-gen="9"] .bezel .grille{display:none}
+
+.lens{display:none}
+.lens[data-g="1"],[data-gen] .lens{height:auto}
+:root:not([data-gen]) .lens[data-g="1"],[data-gen="1"] .lens[data-g="1"],[data-gen="2"] .lens[data-g="2"],[data-gen="3"] .lens[data-g="3"],[data-gen="4"] .lens[data-g="4"],[data-gen="5"] .lens[data-g="5"],[data-gen="6"] .lens[data-g="6"],[data-gen="7"] .lens[data-g="7"],[data-gen="8"] .lens[data-g="8"],[data-gen="9"] .lens[data-g="9"]{display:block;animation:dexin .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes dexin{from{transform:translateY(-14px) rotate(-10deg);opacity:0}}
 </style>
 <div class="fx" id="fx" hidden role="dialog" aria-modal="true" aria-labelledby="fName">
   <div class="fbox">
@@ -481,6 +572,7 @@ function render(soft){
   renderGames();
   const sum=cur==='resumen';
   document.body.dataset.view=sum?'sum':'game';
+  const gen=String(sum?1:game(cur).g),el=document.documentElement;if(el.dataset.gen!==gen)el.dataset.gen=gen;
   if(sum){document.documentElement.style.setProperty('--g','var(--gold)');renderSummary()}
   else{renderHead(game(cur));if(!soft||!$('#album').children.length)renderAlbum();else refreshSlots()}
   renderZone();
