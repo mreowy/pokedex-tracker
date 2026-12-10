@@ -44,12 +44,15 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .live:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
 .live i{width:10px;height:10px;border-radius:50%;background:#777}
 .live.search i{background:#ffd23b;animation:blink 1s infinite}.live.on i{background:#3bd36b;box-shadow:0 0 8px #3bd36b}
+/* reserva el ancho del texto más largo para que nada se mueva al cambiar de idioma / keeps the header still when switching language */
+.sync span,.live span{display:inline-grid;text-align:left}
+.sync span::before,.live span::before{content:attr(data-w);height:0;overflow:hidden;visibility:hidden}
 .langsw{display:flex;border-radius:9px;overflow:hidden;box-shadow:0 4px 0 #000}
 .langsw button{min-height:40px;min-width:44px;border:0;background:#262427;color:#ffffffb0;font:700 14px var(--px)}
 .langsw button[aria-pressed=true]{background:#f4f1ee;color:#1d1d1f}
 .livehelp{flex-basis:100%;margin:0;font-size:14px;text-align:right;color:#fff}
 .livehelp code{background:#0004;border-radius:6px;padding:1px 6px;font-size:13px}
-@media(max-width:600px){.leds i{width:12px;height:12px}.side{margin-left:0;justify-content:flex-start;width:100%}.livehelp{text-align:left}}
+@media(max-width:600px){.leds i{width:12px;height:12px}.side{margin-left:0;justify-content:flex-start;width:100%}.langsw{order:-1}.livehelp{text-align:left}}
 </style>
 <header class="wrap top">
   <svg class="lens" viewBox="0 0 100 100" aria-hidden="true">
@@ -61,9 +64,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
   <div class="leds" aria-hidden="true"><i></i><i></i><i></i></div>
   <h1>Pokédex</h1>
   <div class="side">
-    <div class="langsw" id="langSw" role="group" data-i18n-aria="lang"><button data-l="es" aria-pressed="false" lang="es">ES</button><button data-l="en" aria-pressed="false" lang="en">EN</button></div>
     <span class="sync" id="sync"><i></i><span></span></span>
     <button class="live" id="live" hidden aria-pressed="false"><i></i><span data-i18n="connect">Conectar mGBA</span></button>
+    <div class="langsw" id="langSw" role="group" data-i18n-aria="lang"><button data-l="es" aria-pressed="false" lang="es">ES</button><button data-l="en" aria-pressed="false" lang="en">EN</button></div>
   </div>
   <p class="livehelp" id="liveHelp" hidden></p>
 </header>
@@ -407,6 +410,9 @@ try{const o=JSON.parse(localStorage.getItem(LS)||'{}');for(const k in o)load(k,o
 function queue(){saveLocal()}
 function setSync(){const el=$('#sync');el.className='sync';el.lastElementChild.textContent=t('syncLocal')}
 setSync();
+const widest=(...ks)=>ks.flatMap(k=>Object.values(T).map(x=>x[k])).reduce((a,b)=>b.length>a.length?b:a);
+$('#sync').lastElementChild.dataset.w=widest('syncLocal');
+$('#live').lastElementChild.dataset.w=widest('connect','searching');
 
 // ---------- ayudas / helpers ----------
 const game=k=>D.games.find(g=>g.k===k);
