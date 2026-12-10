@@ -20,7 +20,7 @@ POKEAPI = os.environ.get('POKEAPI', os.path.join(ROOT, 'vendor/pokeapi')) + '/da
 SPRITES = os.environ.get('SPRITES', os.path.join(ROOT, 'vendor/sprites')) + '/sprites/pokemon/'
 FIRERED = os.environ.get('FIRERED', os.path.join(ROOT, 'vendor/pokefirered')) + '/'
 OUT = os.path.join(ROOT, 'data') + '/'
-os.makedirs(OUT + 'how', exist_ok=True); os.makedirs(os.path.join(ROOT, 'img'), exist_ok=True)
+os.makedirs(OUT + 'how', exist_ok=True); os.makedirs(OUT + 'zones', exist_ok=True); os.makedirs(os.path.join(ROOT, 'img'), exist_ok=True)
 ES, EN = '7', '9'
 LANGS = ('es', 'en')
 
@@ -273,6 +273,8 @@ for k, es, en, g, d, nat, c, vg, vers, sib in G:
             a['lv'][0] = min(a['lv'][0], int(e['min_level'])); a['lv'][1] = max(a['lv'][1], int(e['max_level']))
             a['rate'][cs] += int(sl['rarity'] or 0); a['conds'].update(cs)
     enc = {}
+    # lugar -> área -> encuentros, sin el recorte de las fichas / location -> area -> encounters, without the entries' cut
+    zones = collections.defaultdict(lambda: collections.defaultdict(list))
     for sid, dd in agg.items():
         rows = []
         for (aid, m), a in dd.items():
@@ -286,6 +288,7 @@ for k, es, en, g, d, nat, c, vg, vers, sib in G:
                 for x in conds: lex['cond'][l][x] = cond_text(x, l)
             rows.append([int(aid), int(m), a['lv'][0], a['lv'][1], -1 if m in NOPCT else rate, sorted(int(x) for x in conds)])
         rows.sort(key=lambda x: (-(x[4] if x[4] >= 0 else 101), lex['area']['es'][str(x[0])]))
+        for r in rows: zones[areas[str(r[0])]['location_id']][r[0]].append([sid] + r[1:])
         seen, out = set(), []
         for r in rows:
             key = (lex['area']['es'][str(r[0])], r[1], tuple(r[5]))
@@ -298,6 +301,7 @@ for k, es, en, g, d, nat, c, vg, vers, sib in G:
                 tx = evo_for(sid, order, l)
                 if tx: evo[l][sid] = tx
     dump({'enc': enc, 'evo': evo, 'sib': sib, 'has': bool(vers)}, f'how/{k}.json')
+    if vers: dump([[int(lid), place(lid, 'es'), place(lid, 'en'), [[a, zones[lid][a]] for a in sorted(zones[lid])]] for lid in sorted(zones, key=int)], f'zones/{k}.json')
 dump(lex, 'lex.json')
 
 # ---------------------------------------------------------------- mapas de Rojo Fuego / Verde Hoja

@@ -23,6 +23,7 @@ Para regenerar solo los sprites de cada juego: `python tools/sprites.py`.
 | `data/info.json` | Types, height, weight, pre-evolution, category / Tipos, altura, peso, preevolución, categoría |
 | `data/lex.json` | Place, method and condition names in ES/EN / Nombres de lugares, métodos y condiciones |
 | `data/how/<game>.json` | Encounters (codes) and evolution methods per game / Encuentros (códigos) y evoluciones por juego |
+| `data/zones/<game>.json` | Wild encounters grouped by place, for the view by area / Encuentros agrupados por lugar, para la vista por zonas |
 | `data/fr_maps.json` | FireRed/LeafGreen maps (`bank.number`) and wild encounters / Mapas y encuentros de Rojo Fuego y Verde Hoja |
 | `places_es.py` | Official Spanish place names / Nombres oficiales de lugares en castellano |
 

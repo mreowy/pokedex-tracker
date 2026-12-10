@@ -11,6 +11,7 @@ Tracker para completar la Pokédex de cada juego principal de Pokémon, de Rojo/
 - **38 juegos**, cada uno con su Pokédex regional. Cuando un juego tiene varias, salen como pestañas (Kalos Centro/Costa/Montaña, Galar con sus DLC, Paldea con sus DLC…). Los juegos de la 3.ª a la 7.ª generación tienen además la pestaña Nacional, que comparte las marcas con la regional.
 - **Marcas** de visto, capturado o pendiente de intercambio. Puedes buscar por nombre o número, filtrar lo que te falta y deshacer.
 - **Ficha** de cada Pokémon: tipos, altura, peso, cómo conseguirlo en el juego abierto (zona, método, niveles y probabilidad) y su línea evolutiva. Si no sale en estado salvaje, la ficha explica por qué: evoluciona de otro, sale de un huevo, es exclusivo de la otra versión o es de evento.
+- **Vista por zonas:** elige una ruta o una cueva y mira qué Pokémon viven ahí, cómo encontrarlos y cuáles te faltan. No está en los juegos sin datos de encuentros (mira [Datos](#datos)).
 - **Resumen** de todo el reto y copia de seguridad en texto para copiar y restaurar.
 - **Castellano e inglés.** La primera vez elige según el idioma del navegador y luego recuerda el que escojas.
 - **Modo en directo con mGBA** (Rojo Fuego y Verde Hoja): los Pokémon se marcan solos al capturarlos, y un panel te enseña los de la zona en la que estás, con los que te faltan primero.
@@ -55,7 +56,7 @@ Todo lo que hay en `data/`, `img/sprites.png` e `img/sprites/` (una hoja por jue
 
 Fuera de Kanto y Archi7, algunos lugares aún salen en inglés en la versión en castellano. Las traducciones son bienvenidas: van en `tools/places_es.py`.
 
-Diamante Brillante/Perla Reluciente, Leyendas: Arceus, Escarlata/Púrpura y Leyendas: Z-A todavía no tienen datos de encuentros en PokéAPI, así que sus fichas muestran evoluciones y cría, pero no dónde encontrar a cada Pokémon.
+Diamante Brillante/Perla Reluciente, Leyendas: Arceus, Escarlata/Púrpura y Leyendas: Z-A todavía no tienen datos de encuentros en PokéAPI, así que sus fichas muestran evoluciones y cría, pero no dónde encontrar a cada Pokémon, y no tienen vista por zonas.
 
 ## Contribuir
 

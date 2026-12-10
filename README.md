@@ -11,6 +11,7 @@ A Pokédex tracker for every main-series Pokémon game, from Red/Blue to Legends
 - **38 games**, each with its regional Pokédex. When a game has several dexes they appear as tabs (Central/Coastal/Mountain Kalos, Galar + DLC, Paldea + DLC…). Gen 3–7 games also have a National tab that shares its marks with the regional dex.
 - **Mark each Pokémon** as seen, caught or waiting for a trade. You can search by name or number, filter what's missing and undo mistakes.
 - **Pokédex entry** for every Pokémon: types, height, weight, how to get it in the game you're viewing (area, method, levels and odds) and its evolution line. When it isn't found in the wild, the entry explains why: it evolves from another Pokémon, hatches from an egg, is exclusive to the other version, or is an event.
+- **View by area:** pick a route or cave and see which Pokémon live there, how to find them and which ones you're missing. Not available in the games without encounter data (see [Data](#data)).
 - **Summary** of the whole challenge and a text backup you can copy and restore.
 - **Spanish and English.** The page picks your browser's language the first time and remembers what you choose.
 - **Live mode with mGBA** (FireRed and LeafGreen): Pokémon get marked by themselves as you catch them, and a panel shows the Pokémon in the area you're in, with the missing ones first.
@@ -55,7 +56,7 @@ Everything in `data/`, `img/sprites.png` and `img/sprites/` (one sheet per game)
 
 Places outside Kanto and the Sevii Islands still show their English names in the Spanish version. Translations are very welcome: they go in `tools/places_es.py`.
 
-Brilliant Diamond/Shining Pearl, Legends: Arceus, Scarlet/Violet and Legends: Z-A have no encounter data in PokéAPI yet, so their entries show evolutions and breeding but not where to find each Pokémon.
+Brilliant Diamond/Shining Pearl, Legends: Arceus, Scarlet/Violet and Legends: Z-A have no encounter data in PokéAPI yet, so their entries show evolutions and breeding but not where to find each Pokémon, and they have no view by area.
 
 ## Contributing
 
