@@ -1,0 +1,8 @@
+vendor/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.gba
+*.sav
+*.ss[0-9]
